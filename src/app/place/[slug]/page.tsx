@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
+  formatPlaceLocation,
   formatTierLabel,
   getPlaceBySlug,
   getPublishedPlaces,
@@ -29,6 +30,10 @@ export async function generateMetadata({
     title: `${place.name} — 칠월의 청포도`,
     description: place.description_kr_summary,
   };
+}
+
+function isHttpUrl(value: string): boolean {
+  return value.startsWith("http://") || value.startsWith("https://");
 }
 
 export default async function PlaceDetailPage({
@@ -64,17 +69,17 @@ export default async function PlaceDetailPage({
 
       <h1>{place.name}</h1>
       <p className="meta" style={{ marginBottom: 20 }}>
-        {place.region} · {place.prefecture} · {place.eras.join(", ")}
+        {formatPlaceLocation(place)} · {place.eras.join(", ")}
       </p>
 
       <div className="card">
-        <strong>핵심 역사 맥락</strong>
+        <strong>핵심내용</strong>
         <p style={{ marginTop: 8, marginBottom: 0 }}>{place.description_kr_summary}</p>
       </div>
 
       {place.description_kr_detail && place.description_kr_detail.trim().length > 0 && (
         <div className="card">
-          <strong>상세 역사 해설</strong>
+          <strong>상세내용</strong>
           <p style={{ marginTop: 8, marginBottom: 0 }}>{place.description_kr_detail}</p>
         </div>
       )}
@@ -105,9 +110,27 @@ export default async function PlaceDetailPage({
           <p className="meta" style={{ fontWeight: 700, marginBottom: 6 }}>
             참고 사료 및 출처
           </p>
-          {sources.map((src) => (
-            <p key={src} className="meta" style={{ marginBottom: 4 }}>
-              • {src}
+          {sources.map((src, index) => (
+            <p
+              key={`${index}-${src}`}
+              className="meta"
+              style={{ marginBottom: 4, wordBreak: "break-all" }}
+            >
+              {isHttpUrl(src) ? (
+                <>
+                  •{" "}
+                  <a
+                    href={src}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ textDecoration: "underline" }}
+                  >
+                    {src}
+                  </a>
+                </>
+              ) : (
+                `• ${src}`
+              )}
             </p>
           ))}
         </div>

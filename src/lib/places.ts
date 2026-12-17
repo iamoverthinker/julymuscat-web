@@ -7,8 +7,9 @@ export interface PlaceRecord {
   tier: string;
   tiers?: string[];
   eras: string[];
+  continental: string;
+  country: string;
   region: string;
-  prefecture: string;
   lat: number;
   lng: number;
   radius_meters?: number;
@@ -16,21 +17,40 @@ export interface PlaceRecord {
   description_kr_detail?: string;
   viewing_notes: string;
   address_kr: string;
-  sources?: string[];
   sources1?: string;
   sources2?: string;
   source_url?: string;
+  sources?: string[];
   updated_at: string;
   is_published: boolean;
 }
 
-export function resolvePlaceSources(place: PlaceRecord): string[] {
-  if (Array.isArray(place.sources) && place.sources.length > 0) {
-    return place.sources;
+export function formatPlaceLocation(place: PlaceRecord): string {
+  const parts: string[] = [];
+  for (const raw of [place.continental, place.country, place.region]) {
+    const trimmed = (raw ?? "").trim();
+    if (!trimmed) continue;
+    // Avoid duplicate labels such as "네덜란드 · 네덜란드"
+    if (parts[parts.length - 1] !== trimmed) {
+      parts.push(trimmed);
+    }
   }
-  return [place.sources1, place.sources2, place.source_url]
+  return parts.join(" · ");
+}
+
+export function resolvePlaceSources(place: PlaceRecord): string[] {
+  const individual = [place.sources1, place.sources2, place.source_url]
     .map((v) => (typeof v === "string" ? v.trim() : ""))
     .filter((v) => v.length > 0 && v !== "없음");
+  if (individual.length > 0) {
+    return individual;
+  }
+  if (Array.isArray(place.sources)) {
+    return place.sources
+      .map((v) => v.trim())
+      .filter((v) => v.length > 0 && v !== "없음");
+  }
+  return [];
 }
 
 export function getPublishedPlaces(): PlaceRecord[] {
