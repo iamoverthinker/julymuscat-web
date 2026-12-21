@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "개인정보 처리방침 — 칠월의 청포도",
@@ -10,7 +11,7 @@ export default function PrivacyPolicyPage() {
       <p className="eyebrow">PRIVACY POLICY</p>
       <h1>개인정보 처리방침</h1>
       <p className="meta" style={{ marginBottom: 24 }}>
-        시행일: 2026년 12월 16일
+        시행일: 2026년 12월 20일
       </p>
 
       <p>
@@ -34,25 +35,23 @@ export default function PrivacyPolicyPage() {
       <p>
         오프라인 동작과 중복 알림 방지를 위해 아래 최소한의 상태 정보만 사용자의 기기 내부(SwiftData 및 UserDefaults)에 저장되며, 앱 삭제 시 함께 영구 삭제됩니다.
       </p>
-      <p>
-        • 오프라인 열람용 유적지 공개 데이터베이스 및 마지막 업데이트 시각
-        <br />
-        • 24시간 내 동일 장소 중복 알림 방지를 위한 최근 알림 시각 기록
-        <br />
-        • 사용자가 설정한 알림 활성화 여부 및 유형별 수신 필터 설정
-      </p>
+      <ul className="clean-list" style={{ marginBottom: 16 }}>
+        <li>오프라인 열람용 유적지 공개 데이터베이스 및 마지막 업데이트 시각</li>
+        <li>24시간 내 동일 장소 중복 알림 방지를 위한 최근 알림 시각 기록</li>
+        <li>사용자가 설정한 알림 활성화 여부 및 유형별·현존 상태별 수신 필터 설정</li>
+      </ul>
 
       <h2>4. 외부 지도 앱 연결 및 정적 데이터 갱신</h2>
       <p>
-        사용자가 상세 화면에서 길찾기 버튼을 직접 누른 경우에만 해당 유적지의 공개 좌표를 Apple 지도 또는 Google 지도로 전달합니다. 유적지 정보 최신화를 위한 정적 JSON 데이터 내려받기 과정에서도 기기 식별자나 사용자 위치 정보는 전송되지 않습니다.
+        사용자가 상세 화면에서 지도 보기 버튼을 직접 누른 경우에만 해당 유적지의 공개 좌표를 Apple 지도 또는 Google 지도로 전달합니다. 유적지 정보 최신화를 위한 정적 JSON 데이터 내려받기 과정에서도 기기 식별자나 사용자 위치 정보는 전송되지 않습니다.
       </p>
 
       <h2>5. 문의처</h2>
       <p>
         개인정보 보호와 관련한 문의 사항은{" "}
-        <a href="/support" style={{ textDecoration: "underline" }}>
+        <Link href="/support" style={{ textDecoration: "underline" }}>
           문의 및 오류 제보 페이지
-        </a>{" "}
+        </Link>{" "}
         또는 이메일(stby.atg@gmail.com)을 통해 접수하실 수 있습니다.
       </p>
     </>

@@ -1,55 +1,70 @@
-import Link from "next/link";
-import {
-  formatPlaceLocation,
-  formatTierLabel,
-  getPublishedPlaces,
-  getTierBadgeColor,
-} from "@/lib/places";
+const TIER_LEGEND = [
+  {
+    code: "L1",
+    label: "방문유의",
+    color: "#DC2626",
+    summary: "침략·전쟁의 주역이나 전범을 합사·배향하거나 침략을 미화하는 시설",
+  },
+  {
+    code: "L2",
+    label: "추모·기억",
+    color: "#7C3AED",
+    summary:
+      "순국·희생의 아픔이 깃든 현장과 이를 기리는 추모 시설. 전란·강제동원·학살 희생자 추모비, 독립운동가 순국지 등",
+  },
+  {
+    code: "L3",
+    label: "역사현장",
+    color: "#D97706",
+    summary: "강제동원 현장·독립운동 활동지·교류 유적 등 역사의 무대",
+  },
+] as const;
 
 export default function HomePage() {
-  const places = getPublishedPlaces();
-
   return (
     <>
-      <p className="eyebrow">JULY MUSCAT · iOS UTILITY</p>
+      <p className="eyebrow">JULY MUSCAT</p>
       <h1>칠월의 청포도</h1>
       <p className="lead">
-        해외여행 중 우연히 만나는 역사의 흔적. 그 날, 그 곳의 기억을 떠올려 볼 수 있도록 안내해 드립니다.
+        당신의 행복한 여행이 조금 더
+        <br />
+        의미 있는 여정이 될 수 있길 바라며
       </p>
 
       <div className="card">
-        <strong>핵심 원칙</strong>
-        <p style={{ marginTop: 8 }}>
-          - <strong>회원가입·서버 전송 없음:</strong> 모든 좌표 계산과 반경 감지는 iPhone 내부에서만 처리되며 외부 서버로 위치 기록을 전송하지 않습니다.
+        <strong>기획 배경과 취지</strong>
+        <p style={{ marginTop: 10 }}>
+          매년 해외로 떠나는 한국인은 3천만 명, 그중 가깝지만 먼 나라 일본을 방문하는 한국인은 1천만 명에 이르는 시대가 되었습니다.
         </p>
         <p>
-          - <strong>로밍 데이터 없이 동작:</strong> 유적지 데이터베이스가 앱에 내장되어 있어 통신이 약한 현지에서도 지도 열람과 접근 알림이 작동합니다.
+          저도 일본 여행을 좋아하고 자주 다녔지만, 그간 무심코 지나치는 장소에도 내가 미처 알지 못했던 역사가 깃들어 있을 수 있다는 생각에, 늘 마음 한편이 무거웠고 행동 하나하나에도 신중해질 수밖에 없었습니다.
+        </p>
+        <p>
+          칠월의 청포도는 익숙한 관광지부터 평범한 도심공원, 자주 걷던 길 옆의 건물에 한국사의 흔적이 남아있는 곳이 있다면, 여행 중에 혹시 모르고 그냥 지나치는 일이 없었으면 하는 마음에 만들게 되었습니다.
         </p>
         <p style={{ marginBottom: 0 }}>
-          - <strong>행동 강요가 아닌 객관적 안내:</strong> 특정 행동을 강요하지 않습니다. 확인된 사료만을 바탕으로 해당 장소에 대한 안내만 드립니다.
+          처음엔 일본에 있는 유적지부터 시작하게 됐지만, 점차 관심을 전 세계로 돌려 현재 전 세계에 남겨진 혹은 사라진 역사의 흔적들에도 가닿고자 노력하고 있습니다. 부족하겠지만 여러분의 소중한 세계 여행에 조금이나마 도움이 될 수 있었으면 좋겠습니다.
         </p>
       </div>
 
-      <h2>수록 유적지 미리보기 ({places.length}곳)</h2>
-      <div className="place-grid">
-        {places.map((place) => (
-          <Link key={place.slug} href={`/place/${place.slug}`} className="place-link-card">
-            <span
-              className="badge"
-              style={{ backgroundColor: getTierBadgeColor(place.tier) }}
-            >
-              {formatTierLabel(place.tier)}
-            </span>
-            <div style={{ fontWeight: 700, fontSize: "1.05rem", marginBottom: 4 }}>
-              {place.name}
+      <div className="card">
+        <strong>장소 구분 기준</strong>
+        <div className="legend-list">
+          {TIER_LEGEND.map((item) => (
+            <div key={item.code} className="legend-row">
+              <span className="legend-badge">
+                <span className="legend-dot" style={{ backgroundColor: item.color }} />
+                {item.label}
+              </span>
+              <span className="meta">{item.summary}</span>
             </div>
-            <div className="meta" style={{ marginBottom: 8 }}>
-              {formatPlaceLocation(place)} · {place.eras.join(", ")}
-            </div>
-            <p style={{ marginBottom: 0, fontSize: "0.93rem" }}>{place.description_kr_summary}</p>
-          </Link>
-        ))}
+          ))}
+        </div>
       </div>
+
+      <p className="meta" style={{ marginTop: 20 }}>
+        수록된 유적지 정보는 역사 자료 등을 바탕으로 지속적으로 업데이트하겠습니다.
+      </p>
     </>
   );
 }
